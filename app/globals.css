@@ -2,57 +2,236 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 8-BIT CHRONICLES v3 — Dark Alternative × videogame antigo. Base preto/osso/vinho;
+   o retrô (CRT, HUD, janela de RPG, sprites) fala mais alto aqui que no resto da marca. */
 :root {
-  --foreground-rgb: 167, 139, 250;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 17, 24, 39;
+  --ink: #0b0909; --ink-2: #141010; --ink-3: #1d1616;
+  --bone: #e9e2d4; --bone-dim: #b8ae9c;
+  --wine: #7a1626; --wine-bright: #b0233c;
+  --line: rgba(233, 226, 212, 0.16);
+  --phosphor: #a8b98a; /* verde fósforo contido — só HUD/terminal */
+  --amber: #d9a441;    /* âmbar de moeda/estrela — pontual */
+  --background: 0 8% 4%; --foreground: 40 33% 88%;
+  --card: 0 10% 7%; --card-foreground: 40 33% 88%;
+  --popover: 0 10% 7%; --popover-foreground: 40 33% 88%;
+  --primary: 348 66% 41%; --primary-foreground: 40 33% 88%;
+  --secondary: 0 10% 12%; --secondary-foreground: 40 33% 88%;
+  --muted: 0 10% 12%; --muted-foreground: 38 18% 68%;
+  --accent: 348 66% 41%; --accent-foreground: 40 33% 88%;
+  --destructive: 348 66% 41%; --destructive-foreground: 40 33% 88%;
+  --border: 36 20% 18%; --input: 36 20% 18%; --ring: 348 66% 41%;
+  --radius: 0rem;
 }
-
+* { border-color: var(--line); }
+html { scroll-behavior: smooth; }
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  background: var(--ink); color: var(--bone);
+  font-family: "Archivo", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+::selection { background: var(--wine-bright); color: var(--bone); }
+.grain::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+.font-display { font-family: "Anton", "Archivo", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.font-mono2 { font-family: "Space Mono", monospace; }
+.font-pixel { font-family: "Press Start 2P", monospace; }
+.text-outline { color: transparent; -webkit-text-stroke: 2px var(--bone); }
+.text-outline-wine { color: transparent; -webkit-text-stroke: 2px var(--wine-bright); }
+@media (max-width: 640px) { .text-outline, .text-outline-wine { -webkit-text-stroke-width: 1.3px; } }
+.sticker {
+  display: inline-block; background: var(--wine-bright); color: var(--bone);
+  font-family: "Space Mono", monospace; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .12em; padding: .35rem .8rem; transform: rotate(-2deg);
+  box-shadow: 4px 4px 0 rgba(0,0,0,.55);
+}
+.sticker-bone { background: var(--bone); color: var(--ink); transform: rotate(1.5deg); }
+.pixel-corners {
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+}
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 28s linear infinite; will-change: transform; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+.mask-line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: .04em; }
+.mask-line > span { display: block; transform: translateY(112%); animation: mask-up .9s cubic-bezier(.16,1,.3,1) forwards; }
+.mask-line:nth-child(2) > span { animation-delay: .12s; }
+.mask-line:nth-child(3) > span { animation-delay: .24s; }
+@keyframes mask-up { to { transform: none; } }
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.post-row { position: relative; transition: background .25s ease; }
+.post-row::before {
+  content: ""; position: absolute; inset: 0; background: var(--wine);
+  transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.16,1,.3,1);
+}
+.post-row:hover::before, .post-row:focus-visible::before { transform: scaleY(1); }
+.post-row > * { position: relative; z-index: 1; }
+.post-row .row-arrow { transition: transform .3s ease; }
+.post-row:hover .row-arrow { transform: translate(4px, -4px); }
+.post-row:hover .row-title { transform: translateX(12px); }
+.row-title { transition: transform .18s steps(3, end); }
+.pixel-field i {
+  position: absolute; width: 6px; height: 6px; background: var(--wine-bright); opacity: .5;
+  animation: pixel-drift 9s ease-in-out infinite alternate;
+}
+.pixel-field i:nth-child(2n) { background: var(--bone); opacity: .25; width: 4px; height: 4px; }
+@keyframes pixel-drift { from { transform: translateY(0); } to { transform: translateY(-34px); } }
+
+/* corpo do post */
+.post-content { font-size: 1.075rem; line-height: 1.85; color: #d9d1bf; }
+.post-content > *:first-child { margin-top: 0; }
+.post-content p { margin: 1.15em 0; }
+.post-content strong { color: var(--bone); }
+.post-content a { color: #e0566f; text-decoration: underline; text-underline-offset: 3px; }
+.post-content a:hover { color: var(--bone); background: var(--wine); }
+.post-content h2, .post-content h3 {
+  font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--bone);
+  line-height: 1.15; scroll-margin-top: 6rem;
+}
+.post-content h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 2.2em 0 .7em; }
+.post-content h2::before { content: "▶ "; color: var(--wine-bright); font-size: .55em; vertical-align: .3em; }
+.post-content h3 { font-size: clamp(1.2rem, 3vw, 1.55rem); margin: 1.9em 0 .6em; }
+.post-content ul, .post-content ol { margin: 1.15em 0; }
+.post-content ul { list-style: none; padding-left: .2em; }
+.post-content ul li { position: relative; padding-left: 1.5em; margin: .45em 0; }
+.post-content ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; background: var(--wine-bright); }
+.post-content ol { list-style: decimal; padding-left: 1.4em; }
+.post-content ol li { margin: .45em 0; }
+.post-content blockquote {
+  margin: 1.8em 0; padding: 1.1em 1.4em; background: var(--ink-2);
+  border-left: 6px solid var(--wine-bright); font-size: 1.12em; color: var(--bone);
+}
+.post-content blockquote p { margin: .3em 0; }
+.post-content hr { border: 0; margin: 2.6em 0; height: 8px;
+  background-image: repeating-linear-gradient(to right, var(--wine-bright) 0 8px, transparent 8px 16px); opacity: .7; }
+.post-content img { max-width: 100%; height: auto; border: 2px solid var(--line); filter: grayscale(.35) contrast(1.05); }
+.post-content table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: .95em; display: block; overflow-x: auto; }
+.post-content th, .post-content td { border: 1px solid var(--line); padding: .6em .8em; text-align: left; }
+.post-content th { background: var(--wine); color: var(--bone); font-family: "Space Mono", monospace; text-transform: uppercase; font-size: .82em; letter-spacing: .06em; }
+.post-content pre { background: #0e0b0b; border: 2px solid var(--wine); padding: 1.1rem 1.25rem; overflow-x: auto; margin: 1.6em 0; font-size: .92rem; line-height: 1.65; }
+.post-content pre code.hljs { background: transparent; padding: 0; }
+.post-content :not(pre) > code { background: var(--ink-3); color: #e0566f; padding: .12em .42em; font-family: "Space Mono", monospace; font-size: .9em; border: 1px solid var(--line); }
+.post-content code { font-family: "Space Mono", monospace; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .blink, .pixel-field i { animation: none !important; }
+  .mask-line > span { animation: none; transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .post-row::before, .row-title, .post-row .row-arrow { transition: none; }
 }
 
-.font-pixel {
-  font-family: var(--font-press-start-2p);
-  text-shadow: 2px 2px 0 #000;
-  letter-spacing: -1px;
+/* ---------- v3: camada videogame antigo ---------- */
+.font-vt { font-family: "VT323", "Space Mono", monospace; }
+.text-phosphor { color: var(--phosphor); }
+.text-amber2 { color: var(--amber); }
+
+/* CRT: scanlines + vinheta sutis sobre um bloco (hero, capas, vídeo) */
+.crt { position: relative; isolation: isolate; }
+.crt::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.08) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply;
+}
+.crt::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(0,0,0,.5) 100%);
+}
+.crt > *:not(.absolute) { position: relative; z-index: 1; }
+.crt-soft::before { background: repeating-linear-gradient(to bottom, rgba(0,0,0,.09) 0 1px, transparent 1px 3px); }
+
+/* Janela de RPG: borda dupla em degraus + sombra em bloco */
+.rpg-window {
+  border: 3px solid var(--bone);
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--wine),
+    10px 10px 0 rgba(0,0,0,.6), 10px 10px 0 2px var(--wine);
+  background: var(--ink-2);
+}
+.rpg-window-thin {
+  border: 2px solid rgba(233,226,212,.55);
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px rgba(122,22,38,.9),
+    6px 6px 0 rgba(0,0,0,.55);
+  background: var(--ink-2);
+}
+/* trilhos de cartucho (listras no topo) */
+.cart-ridge {
+  height: 14px;
+  background: repeating-linear-gradient(to right, var(--ink-3) 0 10px, var(--ink) 10px 20px);
+  border-bottom: 3px solid var(--bone);
+}
+/* dither xadrez de fundo, bem apagado */
+.dither {
+  background-image:
+    linear-gradient(45deg, rgba(233,226,212,.02) 25%, transparent 25%, transparent 75%, rgba(233,226,212,.02) 75%),
+    linear-gradient(45deg, rgba(233,226,212,.02) 25%, transparent 25%, transparent 75%, rgba(233,226,212,.02) 75%);
+  background-size: 8px 8px; background-position: 0 0, 4px 4px;
 }
 
-.font-mono {
-  font-family: var(--font-vt323);
+/* Botão arcade: pixel font, sombra dura, aperta em degrau */
+.arcade-btn {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-family: "Press Start 2P", monospace; font-size: 10px; line-height: 1.5;
+  text-transform: uppercase; padding: 1rem 1.4rem;
+  border: 3px solid var(--bone); box-shadow: 0 6px 0 rgba(0,0,0,.65), 0 6px 0 2px var(--wine);
+  transition: transform .08s steps(2, end), box-shadow .08s steps(2, end), background .15s, color .15s;
 }
+.arcade-btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 rgba(0,0,0,.65), 0 4px 0 2px var(--wine); }
+.arcade-btn:active { transform: translateY(6px); box-shadow: 0 0 0 rgba(0,0,0,.65), 0 0 0 2px var(--wine); }
+.arcade-btn .btn-cursor { opacity: 0; }
+.arcade-btn:hover .btn-cursor, .arcade-btn:focus-visible .btn-cursor { opacity: 1; }
 
-/* Pixelated border effect */
-.pixelated-border {
-  box-shadow: 0 0 0 2px #a78bfa, 0 0 0 4px #000, 0 0 0 6px #a78bfa;
+/* Cursor ▶ de seleção de menu em links */
+.menu-link { position: relative; }
+.menu-link::before {
+  content: "▶"; position: absolute; left: -1.15em; top: 50%; translate: 0 -50%;
+  font-size: .72em; color: var(--wine-bright); opacity: 0;
+  transition: opacity .1s steps(2, end);
 }
+.menu-link:hover::before, .menu-link:focus-visible::before { opacity: 1; }
 
-/* Code blocks (highlight.js) tuned to the retro purple theme */
+/* HUD: barra segmentada estilo HP/MP/XP */
+.hud-bar { height: 12px; border: 2px solid rgba(233,226,212,.6); padding: 2px; background: rgba(0,0,0,.5); }
+.hud-bar > i {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(to right, currentColor 0 8px, transparent 8px 11px);
+}
+.hud-label { font-family: "Press Start 2P", monospace; font-size: 8px; letter-spacing: .08em; }
+
+/* PRESS START piscando devagar (sem agressividade) */
+.blink-soft { animation: blink-soft 1.6s steps(1) infinite; }
+@keyframes blink-soft { 0%, 62% { opacity: 1; } 63%, 100% { opacity: .15; } }
+
+/* Card-cartucho: cursor de menu + sprite que acende no hover */
+.post-row .row-cursor { opacity: 0; transition: opacity .1s steps(2, end); }
+.post-row:hover .row-cursor, .post-row:focus-visible .row-cursor { opacity: 1; }
+.post-row .row-sprite { opacity: .28; transition: opacity .15s steps(3, end), transform .15s steps(3, end); }
+.post-row:hover .row-sprite { opacity: 1; transform: translateY(-3px); }
+.post-row:hover .slot-num { background: var(--wine-bright); color: var(--bone); border-color: var(--bone); }
+.slot-num { transition: background .12s steps(2, end), color .12s steps(2, end); }
+
+/* post: citação como janela de diálogo, código como terminal */
+.post-content blockquote {
+  border: 3px solid var(--bone); border-left: 3px solid var(--bone);
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--wine), 8px 8px 0 rgba(0,0,0,.55);
+}
 .post-content pre {
-  background: #14111f;
-  border: 2px solid #4c1d95;
-  border-radius: 0.5rem;
-  padding: 1rem 1.25rem;
-  overflow-x: auto;
-  margin: 1.5rem 0;
+  position: relative; padding-top: 2.6rem;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px),
+    #0c0a0a;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.55);
 }
-.post-content pre code.hljs {
-  background: transparent;
-  padding: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-/* Inline code (not inside a pre) */
-.post-content :not(pre) > code {
-  background: #2d1b4e;
-  color: #d8b4fe;
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
-  font-size: 0.95em;
-}
-/* Anchor offset so headings aren't hidden under nothing/scroll */
-.post-content :is(h2, h3) {
-  scroll-margin-top: 1.5rem;
+.post-content pre::before {
+  content: "▚ TERMINAL"; position: absolute; top: 0; left: 0; right: 0;
+  padding: .45rem .9rem; background: var(--wine); color: var(--bone);
+  font-family: "Press Start 2P", monospace; font-size: 8px; letter-spacing: .1em;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .blink-soft { animation: none !important; }
+  .arcade-btn, .row-title, .post-row .row-sprite { transition: none; }
+}

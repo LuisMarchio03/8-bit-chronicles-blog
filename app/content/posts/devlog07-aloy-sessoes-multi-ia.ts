@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-06-29",
   tags: ["sessoes", "orquestrador", "claude", "opencode", "multi-ia"],
-  coverImage: "./coverimg-aloy-13.jpg",
   series: "aloy",
   content: `<p>Smoke ponta-a-ponta do orquestrador de sessões dirigindo sessões Claude reais via WS <code>/ws/sessions</code>. O smoke (não os 251 testes com fakes) pegou 2 bugs reais + fechou 1 pendência.</p>
 <p><strong>Bug A — o <code>task</code> da criação nunca rodava.</strong> <code>manager.create</code> só fazia broadcast de <code>session.created</code>; o driver (<code>session._run</code>) setava IDLE e ficava bloqueado no <code>queue.get()</code>. O front também só faz <code>POST /api/sessions</code>, sem <code>send</code>. Resultado: criar sessão com um task → ela ficava idle pra sempre, o task virava só um rótulo. <strong>Fix:</strong> <code>manager.create</code> agora enfileira <code>spec.task</code> como primeiro turno.</p>

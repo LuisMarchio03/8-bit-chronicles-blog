@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-06-30",
   tags: ["n8n", "automacao", "workflows", "webhook", "integracao"],
-  coverImage: "./coverimg-aloy-14.jpg",
   series: "aloy",
   content: `<p>Subprojeto <strong>#5</strong> implementado: a Aloy conversa com o N8N nos dois sentidos. Ciclo completo <code>brainstorming → spec → plano → execução por subagentes (TDD) → review final</code>.</p>
 <p><strong>Saída (Aloy → N8N):</strong> módulo <code>aloy_brain/n8n/</code> com <code>parse_scenes</code> (mapa cena→URL via <code>ALOY_N8N_SCENES</code>), <code>N8nClient.trigger</code> never-raise, e a tool <code>trigger_n8n_workflow(scene, note)</code> pra disparar por voz ou chat.</p>

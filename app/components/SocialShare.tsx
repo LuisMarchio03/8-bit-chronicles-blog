@@ -1,26 +1,17 @@
 "use client"
 
-import type React from "react"
 import { useState } from "react"
 import { Twitter, Linkedin, MessageCircle, Link2, Check } from "lucide-react"
 
-interface SocialShareProps {
-  url: string
-  title: string
-}
-
-const SocialShare: React.FC<SocialShareProps> = ({ url, title }) => {
+export default function SocialShare({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false)
-
   const u = encodeURIComponent(url)
   const t = encodeURIComponent(title)
-
   const links = [
     { label: "X", href: `https://twitter.com/intent/tweet?url=${u}&text=${t}`, Icon: Twitter },
     { label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, Icon: Linkedin },
     { label: "WhatsApp", href: `https://wa.me/?text=${t}%20${u}`, Icon: MessageCircle },
   ]
-
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url)
@@ -30,34 +21,22 @@ const SocialShare: React.FC<SocialShareProps> = ({ url, title }) => {
       /* clipboard indisponível */
     }
   }
-
+  const btn =
+    "flex items-center gap-2 border-2 border-bone/25 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.15em] hover:bg-winebright hover:border-winebright transition-colors"
   return (
-    <div className="not-prose mt-10">
-      <p className="font-pixel text-xs mb-3 text-purple-300">{"// COMPARTILHAR"}</p>
+    <div className="mt-14">
+      <p className="font-pixel text-[10px] text-winebright mb-4">{"// COMPARTILHAR"}</p>
       <div className="flex flex-wrap gap-3">
         {links.map(({ label, href, Icon }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Compartilhar no ${label}`}
-            className="pixelated-border p-2 bg-gray-900 hover:bg-gray-800 transition-colors"
-          >
-            <Icon className="w-6 h-6" />
+          <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={btn}>
+            <Icon className="w-4 h-4" /> {label}
           </a>
         ))}
-        <button
-          type="button"
-          onClick={copy}
-          aria-label="Copiar link"
-          className="pixelated-border p-2 bg-gray-900 hover:bg-gray-800 transition-colors"
-        >
-          {copied ? <Check className="w-6 h-6 text-green-400" /> : <Link2 className="w-6 h-6" />}
+        <button type="button" onClick={copy} className={btn} aria-live="polite">
+          {copied ? <Check className="w-4 h-4" /> : <Link2 className="w-4 h-4" />}
+          {copied ? "Copiado" : "Copiar link"}
         </button>
       </div>
     </div>
   )
 }
-
-export default SocialShare

@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-02",
   tags: ["desktop", "redesign", "shell", "sidebar", "frontend"],
-  coverImage: "./coverimg-aloy-26.jpg",
   series: "aloy",
   content: `<p>Primeira fatia do redesign geral do desktop, direção híbrida (mantém a alma dark/HUD/roxo, repensa a estrutura).</p>
 <p><strong>Causa raiz do 'janela pequena / bordas pretas':</strong> Electron criava a janela 800×600 fixa sem maximizar, e o container era um card <code>max-w-4xl mx-auto my-8 h-[85vh]</code> (fundo preto em volta).</p>

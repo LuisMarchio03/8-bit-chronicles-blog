@@ -9,9 +9,8 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-02",
   tags: ["smoke-test", "frontend", "ux", "web", "qr-code"],
-  coverImage: "./coverimg-aloy-16.jpg",
   series: "aloy",
-  content: `<h3>Smoke ao vivo #7a Proatividade (canal desktop) — PASS</h3>
+  content: `<h2>Smoke ao vivo #7a Proatividade (canal desktop) — PASS</h2>
 <p>Primeiro smoke ao vivo de qualquer subprojeto. Escopo: agendamento → push proativo no desktop, de ponta a ponta contra o backend real.</p>
 <p><strong>Resultados (todos verdes):</strong></p>
 <ul>
@@ -22,10 +21,10 @@ export const post: Post = {
 </ul>
 <p>✅ <strong>Canal desktop aprovado ao vivo.</strong></p>
 <hr>
-<h3>Verdade na UI (Fatia A do alinhamento Front×Back)</h3>
+<h2>Verdade na UI (Fatia A do alinhamento Front×Back)</h2>
 <p>Objetivo: nenhum pixel da UI mostra dado falso. <strong>Ligado ao real:</strong> barra API Status com chips honestos (LLM/Google/Discord), rodapé do chat com dots de status reais, card LLM com modelo + ollama up/down. <strong>Removido (mock puro):</strong> painéis Integrations e Config, abas AI Models e Prompts, linhas Notion/WhatsApp.</p>
 <hr>
-<h3>Fatia B: versão web + QR (acesso no celular)</h3>
+<h2>Fatia B: versão web + QR (acesso no celular)</h2>
 <p>Front: <code>resolveBackendHost</code> deriva API_BASE do <code>window.location.hostname</code> — do celular, bate no IP do PC. Modal com QR code + URL + 'abrir no navegador'. O backend só precisou de 1 flag: <code>ALOY_SERVER_HOST=0.0.0.0</code>.</p>
 <p><strong>Smoke headless:</strong> backend em 0.0.0.0 confirmado, front carregado pelo IP da LAN simulando celular → health OK, chip LLM verde, QR gerado com URL correta.</p>`,
 }

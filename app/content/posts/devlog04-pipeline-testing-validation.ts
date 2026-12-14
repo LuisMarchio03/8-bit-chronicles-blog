@@ -5,15 +5,14 @@ export const post: Post = {
   title: "DevLog #04 – Testing e Validação: Garantindo Confiabilidade",
   category: "DevLog",
   description:
-    "Finalizando o DEVLOG com estratégias de testes end-to-end, unit tests, integration tests e chaos engineering para garantir a confiabilidade do Order Pipeline.",
+    "DevLog #04 do Order Pipeline: como validar tudo o que foi construído — testes unitários, de integração com Testcontainers, chaos engineering e carga com k6.",
   author: "Luís Gabriel Marchió Batista",
   date: "2026-01-27",
   tags: ["testes", "xunit", "testcontainers", "k6", "chaos-engineering"],
-  coverImage: "./coverimg-order-pipeline-04.jpg",
   series: "pipeline",
-  content: `<h3>Uma Arquitetura Robusta Precisa de Testes Robustos</h3>
+  content: `<h2>Uma Arquitetura Robusta Precisa de Testes Robustos</h2>
 <p>Observabilidade e resiliência são fundamentais, mas precisamos <strong>validar que tudo funciona</strong> antes de ir para produção.</p>
-<h3>1. Unit Tests para Lógica de Negócio</h3>
+<h2>1. Unit Tests para Lógica de Negócio</h2>
 <p>Testamos cada componente isoladamente com xUnit:</p>
 <pre><code class="language-csharp">
 [Fact]
@@ -33,7 +32,7 @@ public async Task ProcessOrder_WithValidPayload_ShouldCreateEvent()
         Times.Once);
 }
 </code></pre>
-<h3>2. Integration Tests com Testcontainers</h3>
+<h2>2. Integration Tests com Testcontainers</h2>
 <p>Testamos com infraestrutura real (RabbitMQ, databases) usando Testcontainers:</p>
 <pre><code class="language-csharp">
 public class OrderPipelineIntegrationTests : IAsyncLifetime
@@ -54,7 +53,7 @@ public class OrderPipelineIntegrationTests : IAsyncLifetime
     }
 }
 </code></pre>
-<h3>3. Chaos Engineering com Gremlin</h3>
+<h2>3. Chaos Engineering com Gremlin</h2>
 <p>Simulamos falhas em produção de forma controlada:</p>
 <pre><code class="language-csharp">
 // Simular latência aleatória
@@ -66,7 +65,7 @@ var chaosPolicy = Policy
         injectionRate: 0.1, // 10% das requisições
         enabled: () =&gt; _isLoadTest);
 </code></pre>
-<h3>4. Load Testing com k6</h3>
+<h2>4. Load Testing com k6</h2>
 <p>Testamos sob carga para identificar gargalos:</p>
 <pre><code class="language-javascript">
 import http from 'k6/http';
@@ -92,7 +91,7 @@ export default function() {
   sleep(1);
 }
 </code></pre>
-<h3>Resultados: Um Sistema de Confiança</h3>
+<h2>Resultados: Um Sistema de Confiança</h2>
 <p>Com esses testes em lugar, temos:</p>
 <ul>
 <li>✅ Confiabilidade verificada em cada commit</li>
@@ -100,7 +99,7 @@ export default function() {
 <li>✅ Recuperação de falhas testada</li>
 <li>✅ Regressões evitadas automaticamente</li>
 </ul>
-<h3>Conclusão</h3>
+<h2>Conclusão</h2>
 <p>Construímos um <strong>Order Pipeline robusto, observável e resiliente</strong>. Este DEVLOG explorou:</p>
 <ol>
 <li>🏗️ Arquitetura Event-Driven Serverless</li>
@@ -108,5 +107,5 @@ export default function() {
 <li>🛡️ Padrões de Resiliência</li>
 <li>🪨 Testing e Validação</li>
 </ol>
-<p><strong>Próximos passos?</strong> Deploy em produção com confiança! 🚀</p>`,
+<p><strong>Próximos passos?</strong> Deploy em produção com confiança! 🚀 Se você chegou agora, comece pelo <a href="/post/devlog01-pipeline-observability-jan-2026">DevLog #01</a> e siga a série na ordem.</p>`,
 }

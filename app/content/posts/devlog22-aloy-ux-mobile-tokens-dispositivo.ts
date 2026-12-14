@@ -9,9 +9,8 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-20",
   tags: ["mobile", "ux", "nav", "tokens", "dispositivos"],
-  coverImage: "./coverimg-aloy-23.jpg",
   series: "aloy",
-  content: `<h3>UX mobile — polir os fluxos principais</h3>
+  content: `<h2>UX mobile — polir os fluxos principais</h2>
 <p>Fechar a linha 'versão web / celular' pro lado da experiência no aparelho. Só frontend.</p>
 <p><strong>Split de nav testável:</strong> <code>PRIMARY_NAV_IDS = [chat, sessions, files, system]</code> + <code>primaryNavItems()</code>/<code>overflowNavItems()</code>. 4 testes.</p>
 <p><strong>Barra de navegação inferior:</strong> 4 primárias (ícone + label) + botão '⋯/Mais' que abre o drawer com o resto. Alvo de toque ≥52px, safe-area, ativo destacado. Desktop inalterado.</p>
@@ -19,7 +18,7 @@ export const post: Post = {
 <p><strong>Cockpit de sessões em painel único no mobile:</strong> já estava implementado — alterna lista/transcript com '← Sessões'.</p>
 <p><strong>Testes:</strong> vitest <strong>122 passed</strong>.</p>
 <hr>
-<h3>Tokens por-dispositivo + revogação</h3>
+<h2>Tokens por-dispositivo + revogação</h2>
 <p>Sai o token único compartilhado, entra <strong>um token por dispositivo pareado</strong>, revogável individualmente. Fecha a limitação 'perdi o celular → só dá pra trocar o segredo de todos'.</p>
 <p><strong>Backend:</strong></p>
 <ul>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#0b0909"/>
+  <rect x="0" y="0" width="8" height="720" fill="#7a1626"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="640" y="90" width="560" height="300" rx="18" fill="#141111" stroke="#2c2626" stroke-width="2"/>
+    <line x1="640" y1="170" x2="1200" y2="170" stroke="#2c2626" stroke-width="2"/>
+    <circle cx="682" cy="130" r="13" fill="#b0233c"/>
+    <circle cx="726" cy="130" r="13" fill="#8a7f63"/>
+    <circle cx="770" cy="130" r="13" fill="#5d7a5a"/>
+    <rect x="812" y="106" width="360" height="48" rx="24" fill="none" stroke="#3a3333" stroke-width="2"/>
+    <text x="840" y="138" font-size="24" fill="#cfc8b8" font-family="'Courier New', monospace">loja-exemplo.com/produtos</text>
+    <path d="M1085 165 L1085 265 L1118 232 L1142 282 L1168 270 L1144 220 L1185 220 Z" fill="#e9e2d4"/>
+    <text x="72" y="300" font-size="118" font-weight="bold" fill="#e9e2d4" letter-spacing="1">UM CLIQUE.</text>
+    <text x="72" y="440" font-size="118" font-weight="bold" fill="#b0233c" letter-spacing="1">E AÍ?</text>
+    <text x="76" y="540" font-size="40" fill="#a9a49a">o que acontece quando</text>
+    <text x="76" y="592" font-size="40" fill="#a9a49a">você abre um site</text>
+    <text x="76" y="680" font-size="30" font-weight="bold" fill="#8a8378" letter-spacing="2">CAMADA NULA</text>
+    <g stroke="#b0233c" stroke-width="3">
+      <line x1="920" y1="430" x2="700" y2="570"/>
+      <line x1="920" y1="430" x2="920" y2="600"/>
+      <line x1="920" y1="430" x2="1140" y2="570"/>
+    </g>
+    <circle cx="700" cy="578" r="17" fill="#b0233c"/>
+    <circle cx="920" cy="618" r="17" fill="#b0233c"/>
+    <circle cx="1140" cy="578" r="17" fill="#b0233c"/>
+  </g>
+</svg>

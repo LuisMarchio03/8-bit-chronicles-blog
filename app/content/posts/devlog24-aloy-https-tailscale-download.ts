@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-21",
   tags: ["https", "tailscale", "tls", "pwa", "download", "auth"],
-  coverImage: "./coverimg-aloy-24.jpg",
   series: "aloy",
   content: `<p>Fecha o Ponto 4 do roadmap e <strong>destrava PWA → Web Push</strong> (que só funcionam em origem segura). A Aloy passa a ser servida sob <strong>TLS</strong> pelo tailnet via <code>tailscale serve</code>, em <strong>origem única</strong> na porta 4443.</p>
 <p><strong>A recon derrubou duas hipóteses minhas:</strong></p>
@@ -29,7 +28,7 @@ export const post: Post = {
 <p><strong>Os 4 bugs que os reviews pegaram:</strong> 3 eram do meu plano. Critical: <code>_normalize_serve</code> pegava o primeiro handler (ordem alfabética do Go → porta errada). Critical: <code>WS_BASE = wss://\${host}</code> sem porta → WebSocket ia pra 443. Critical: <code>is_trusted_local</code> fail-open com XFF vazio. Important: <code>worker_auth_dep</code> comparava só com token mestre → celular levava 401 nas rotas de sessions/files/vpn.</p>
 <p><strong>Smoke ✅ ao vivo:</strong> serve com 7 handlers na 4443 e 443/8443 intactos; /health sem token → 401, com token → 200; WS → 101; rotas HTTP com token de dispositivo → 200 (eram 401 antes do fix); /api/devices pelo tailnet → 403; token revogado → 401; POST /commands pelo HTTPS → 200.</p>
 <hr>
-<h3>Download de arquivo no celular</h3>
+<h2>Download de arquivo no celular</h2>
 <p>O bug: <code>&lt;a download&gt;</code> não anexa header <code>Authorization</code>, e o <code>?token=</code> só era aceito em WebSocket. No celular (não-loopback) chegava sem credencial → 401.</p>
 <p><strong>Decisão:</strong> aceitar <code>?token=</code> no GET HTTP também. Motivo: download nativo em streaming (fetch→blob bufferizaria arquivos grandes inteiros em memória no celular).</p>
 <p><strong>Backend:</strong> <code>_present</code> no ramo HTTP cai pro <code>?token=</code> da query quando não há header Bearer. <strong>Frontend:</strong> <code>authedUrl(url)</code> anexa <code>?token=</code> escapado.</p>`,

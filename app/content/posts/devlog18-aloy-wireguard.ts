@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-17",
   tags: ["wireguard", "vpn", "sudo", "rede", "tunel"],
-  coverImage: "./coverimg-aloy-21.jpg",
   series: "aloy",
   content: `<p>Destrava o item que ficou bloqueado em decisão: <strong>VPN-1 WireGuard</strong>.</p>
 <p><strong>Decisões (brainstorm):</strong></p>

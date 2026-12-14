@@ -1,66 +1,57 @@
-# 🕹️ 8-Bit Chronicles Blog
+# 8-Bit Chronicles
 
-Bem-vindo ao **8-Bit Chronicles** — um blog técnico e pessoal desenvolvido com **Next.js + TailwindCSS**, focado em conteúdos que misturam **desenvolvimento de software**, **arquitetura moderna**, **DevLogs**, **games retrô**, **reflexões pessoais** e o universo criativo da computação moderna.
+Blog técnico e pessoal de **Luís Gabriel Marchió Batista** — desenvolvedor full stack
+pleno (backend, arquitetura e cloud), bacharel em Sistemas de Informação pela UNIFIMES,
+de Mineiros-GO.
 
-🔗 **Acesse:** [8-bit-chronicles-blog.vercel.app](https://8-bit-chronicles-blog.vercel.app)
+🔗 **No ar:** https://8-bit-chronicles-blog.vercel.app
 
----
+Identidade visual *dark alternative* (preto, osso e vinho; Anton, Archivo e Space Mono)
+com a alma 8-bit como acento pixel.
 
-## 🧠 Sobre o Projeto
+## Conteúdo
 
-Este blog nasceu como uma forma de documentar a jornada de um desenvolvedor full-stack apaixonado por backend, arquitetura e tecnologia de ponta — mesclando conteúdo técnico com uma identidade estética inspirada em jogos e minimalismo hacker.
+- **DevLogs** — diário de bordo de projetos reais: **Aloy** (assistente pessoal local),
+  **BrigidAI** (plataforma de análise DICOM com ML, nascida do TCC) e
+  **Order Pipeline** (observabilidade e resiliência em arquitetura event-driven).
+- **Tech** — arquitetura de software, microsserviços, cloud e os fundamentos da web
+  (incl. os artigos do canal [Camada Nula](https://www.youtube.com/@CamadaNula-d6x)).
+- **Games** — reviews sem spoiler.
 
-Cada post é escrito de forma autoral, tratando desde DevLogs reais (como o projeto Aloy), até reflexões sobre carreira, dicas de produtividade, ferramentas modernas, cultura de software e muito mais.
+## Stack
 
----
+- **Next.js 15** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS 3** + componentes shadcn/Radix
+- Posts como módulos TypeScript em `app/content/posts/*.ts` (HTML no campo `content`),
+  agregados em `app/content/posts/index.ts` — sem CMS e sem Markdown
+- Fontes via **Fontsource** (Anton, Archivo, Space Mono, Press Start 2P)
+- Syntax highlighting com **highlight.js**
+- SEO: metadata/OG/Twitter por post, JSON-LD, `app/sitemap.ts` e `app/robots.ts`
+  (gerados pelo Next — sem `next-sitemap`)
+- Deploy na **Vercel**
 
-## ✍️ Tipos de Conteúdo
-
-- **DevLogs Técnicos** — relatórios detalhados de projetos como a ALOY.
-- **Arquitetura de Software** — artigos sobre microserviços, DDD, Clean Architecture, monolitos modulares e outras abordagens modernas.
-- **Tutoriais & Ferramentas** — guias práticos sobre Node.js, Go, Docker, CI/CD, GitOps, etc.
-- **Cultura Dev** — experiências pessoais, estudos acadêmicos, vida como dev full-cycle.
-- **Games & Estética Retro** — referências visuais, música 8-bit, e o universo nostálgico dos jogos clássicos como linguagem visual.
-
----
-
-## ⚙️ Tecnologias
-
-- **Next.js** (App Router)
-- **TypeScript**
-- **TailwindCSS**
-- **Markdown Posts** com renderização dinâmica
-- **SEO Optimized** com `next-sitemap`, `robots.txt` e tags sociais
-- **Hospedado na Vercel**
-
----
-
-## 🚀 Como Rodar Localmente
+## Como rodar
 
 ```bash
-# Clone o repositório
-git clone https://github.com/LuisMarchio03/8-bit_chronicles_blog.git
-
-# Instale as dependências
-pnpm install
-
-# Rode o projeto em dev
-pnpm dev
+git clone https://github.com/LuisMarchio03/8-bit-chronicles-blog.git
+cd 8-bit-chronicles-blog
+npm install
+npm run dev     # desenvolvimento
+npm run build   # build de produção
+npm run start   # servir o build
 ```
 
-## 🎯 Objetivo
+## Como publicar um post
 
-Criar uma plataforma pessoal para documentar conhecimento técnico de forma criativa
+1. Crie `app/content/posts/meu-post.ts` exportando `post: Post`
+   (veja qualquer arquivo existente como modelo; `content` é HTML).
+2. Importe e adicione ao array em `app/content/posts/index.ts`.
+3. Para acompanhar um vídeo do YouTube, preencha `youtubeId` com o ID do vídeo
+   (`""` mostra o placeholder "vídeo em breve"; omitir o campo esconde o bloco).
+4. Capas reais vão em `public/images/` e são referenciadas como `/images/arquivo.png`
+   em `coverImage` (também viram a imagem de compartilhamento/OG).
 
-Compartilhar a construção de projetos como a ALOY, usando linguagem clara e objetiva
+## Licença
 
-Unir o universo tech com identidade visual marcante, nostálgica e autoral
-
-
-## 📄 Licença
-
-Apache 2.0 — Luís Gabriel Marchió Batista
-
-Conteúdo livre para fins educacionais e inspiracionais. Proibido o uso comercial sem autorização prévia.
-
-📬 Sinta-se livre para abrir issues com sugestões de posts, melhorias ou bugs.
+Apache 2.0 — Luís Gabriel Marchió Batista. Conteúdo livre para fins educacionais e
+inspiracionais; uso comercial sem autorização prévia, não.

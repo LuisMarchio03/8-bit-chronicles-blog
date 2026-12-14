@@ -2,14 +2,13 @@ import type { Post } from "@/lib/posts"
 
 export const post: Post = {
   id: "devlog26-aloy-painel-celular-web-apis",
-  title: "DevLog #26 – Aloy: Painel de Sistema do celular",
+  title: "DevLog #26 – Aloy: Painel do celular com Web APIs do navegador",
   category: "DevLog",
   description:
     "DevLog #26 da Aloy. O celular deixa de ser uma janela pro PC e vira um dispositivo com métricas próprias. Web APIs de bateria, rede, memória e storage. E o CRITICAL: uma Web API que lança sincronamente e congela a navegação.",
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-22",
   tags: ["mobile", "web-apis", "metricas", "bateria", "navegador"],
-  coverImage: "./coverimg-aloy-25.jpg",
   series: "aloy",
   content: `<p>O pedido foi direto: 'meu celular e o desktop deveriam ser máquinas distintas — quero compartilhar arquivos entre eles e ver o monitoramento <strong>do celular</strong>, não do PC'. Este é o devlog da Feature 2 de 2 — o monitoramento.</p>
 <p><strong>A restrição que desenhou tudo:</strong> o celular é um navegador falando com o kernel do PC. Ele <strong>não roda</strong> o binário Go <code>sysmetrics</code>. Então as métricas do celular só podem vir das <strong>Web APIs</strong>: bateria, rede, memória aproximada, núcleos, storage e modelo. CPU%, temperatura, disco e processos são impossíveis no navegador.</p>
