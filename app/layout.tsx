@@ -73,8 +73,15 @@ function Marquee() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className="dark">
+    <html lang="pt-BR" className="dark" suppressHydrationWarning>
       <body className="grain bg-ink text-bone font-sans min-h-screen flex flex-col">
+        {/* Marca html.js antes da pintura: o estado escondido do .reveal
+            só existe com JS (sem JS, conteúdo visível — ver globals.css). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <header className="sticky top-0 z-50 bg-ink/95 backdrop-blur border-b-2 border-bone/25">
           {/* HUD de arcade — contadores reais, cara de fliperama */}
           <div className="border-b border-bone/15 bg-black/60">
