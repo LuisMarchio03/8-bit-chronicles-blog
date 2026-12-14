@@ -19,11 +19,5 @@ export default function PostBody({ html }: { html: string }) {
     })
   }, [html])
 
-  return (
-    <div
-      ref={ref}
-      className="font-mono text-xl leading-8 post-content"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  )
+  return <div ref={ref} className="post-content" dangerouslySetInnerHTML={{ __html: html }} />
 }

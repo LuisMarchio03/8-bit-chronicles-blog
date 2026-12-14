@@ -17,6 +17,8 @@ export type Post = {
   tags: string[]
   coverImage?: string
   series?: SeriesSlug // ausente = post avulso → "Aleatórios"
+  /** ID do vídeo no YouTube. "" = placeholder "vídeo em breve"; ausente = sem vídeo. */
+  youtubeId?: string
   content: string // HTML cru
 }
 

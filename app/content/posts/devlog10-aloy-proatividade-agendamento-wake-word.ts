@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-01",
   tags: ["proatividade", "agendamento", "wake-word", "voz", "stt-tts"],
-  coverImage: "./coverimg-aloy-15.jpg",
   series: "aloy",
   content: `<p>Primeira fatia do roadmap <strong>#7 Proatividade</strong>. Esta fatia (#7a) entrega agendamento + alcance proativo + wake word; multi-device sync (#7b) ficou pra depois.</p>
 <p><strong>Agendamento (motor):</strong> pacote <code>aloy_brain/schedule/</code> — <code>Schedule</code> com tipos <code>once</code>/<code>interval</code>/<code>daily</code>+dias-da-semana, tz-aware via <code>zoneinfo</code>, <code>SqliteScheduleStore</code> com <code>claim_due</code> atômico (sem disparo duplo), <code>Scheduler</code> com loop de polling no <code>lifespan</code>.</p>

@@ -1,5 +1,5 @@
 {
-  "name": "my-v0-project",
+  "name": "8-bit-chronicles-blog",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "^1.2.2",
     "@radix-ui/react-alert-dialog": "^1.1.4",
@@ -68,5 +73,6 @@
     "postcss": "^8",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
-  }
+  },
+  "description": "Blog de Luís Gabriel Marchió Batista — backend, arquitetura, DevLogs e games. Dark alternative com alma 8-bit."
 }

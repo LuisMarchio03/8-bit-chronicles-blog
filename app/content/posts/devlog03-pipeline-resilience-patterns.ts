@@ -5,15 +5,14 @@ export const post: Post = {
   title: "DevLog #03 – Padrões de Resiliência: Retry, Circuit Breaker e Bulkhead",
   category: "DevLog",
   description:
-    "Implementando padrões avançados de resiliência no Order Pipeline. Exploramos Retry com exponential backoff, Circuit Breaker patterns e Bulkhead isolation.",
+    "DevLog #03 do Order Pipeline: padrões de resiliência em C#/.NET — retry com exponential backoff, circuit breaker e bulkhead para o sistema sobreviver às próprias falhas.",
   author: "Luís Gabriel Marchió Batista",
   date: "2026-01-20",
   tags: ["resiliência", "polly", "circuit-breaker", "dotnet"],
-  coverImage: "./coverimg-order-pipeline-03.jpg",
   series: "pipeline",
-  content: `<h3>Por que Resiliência é Crítica</h3>
+  content: `<h2>Por que Resiliência é Crítica</h2>
 <p>Em uma arquitetura serverless event-driven, falhas são inevitáveis. A chave é <strong>recuperar-se rapidamente</strong>.</p>
-<h3>1. Retry com Exponential Backoff</h3>
+<h2>1. Retry com Exponential Backoff</h2>
 <p>Não tentamos novamente imediatamente. Usamos <strong>exponential backoff</strong>:</p>
 <pre><code class="language-csharp">
 public async Task&lt;T&gt; ExecuteWithRetryAsync&lt;T&gt;(
@@ -34,7 +33,7 @@ public async Task&lt;T&gt; ExecuteWithRetryAsync&lt;T&gt;(
     }
 }
 </code></pre>
-<h3>2. Circuit Breaker Pattern</h3>
+<h2>2. Circuit Breaker Pattern</h2>
 <p>Evitamos cascata de falhas parando de chamar um serviço que está falhando.</p>
 <pre><code class="language-csharp">
 var circuitPolicy = Policy
@@ -49,7 +48,7 @@ var circuitPolicy = Policy
         }
     );
 </code></pre>
-<h3>3. Bulkhead Isolation</h3>
+<h2>3. Bulkhead Isolation</h2>
 <p>Isolamos recursos para que uma falha não afete todo o sistema.</p>
 <pre><code class="language-csharp">
 var bulkheadPolicy = Policy.BulkheadAsync(
@@ -62,7 +61,7 @@ var bulkheadPolicy = Policy.BulkheadAsync(
     }
 );
 </code></pre>
-<h3>Combinando Padrões</h3>
+<h2>Combinando Padrões</h2>
 <p>Combinamos esses padrões em uma <strong>Polly Policy</strong> única:</p>
 <pre><code class="language-csharp">
 var policyWrap = Policy.WrapAsync(
@@ -71,6 +70,6 @@ var policyWrap = Policy.WrapAsync(
     bulkheadPolicy
 );
 </code></pre>
-<h3>Conclusão</h3>
+<h2>Conclusão</h2>
 <p>Com esses padrões, nosso Order Pipeline pode se recuperar de falhas <strong>automaticamente</strong> e evitar cascatas de erro.</p>`,
 }

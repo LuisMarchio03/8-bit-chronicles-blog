@@ -9,7 +9,6 @@ export const post: Post = {
   author: "Luís Gabriel Marchió Batista",
   date: "2026-07-18",
   tags: ["auth", "qr-code", "seguranca", "tailscale", "pareamento"],
-  coverImage: "./coverimg-aloy-22.jpg",
   series: "aloy",
   content: `<p>A UI já era servida na LAN pro celular, mas sem nenhuma auth — qualquer aparelho na mesma Wi-Fi conseguia bater direto no backend.</p>
 <p><strong>Token único compartilhado:</strong> o mesmo worker-token que protegia drivers remotos (#8e-2/FT-1/VPN) passa a valer também pro celular. Zero segredo novo por feature.</p>
@@ -19,7 +18,7 @@ export const post: Post = {
 <p><strong>Frontend:</strong> <code>apiFetch</code> injeta <code>Authorization: Bearer</code> em toda chamada; <code>wsUrl</code> anexa <code>?token=</code>; <code>captureTokenFromUrl</code> lê <code>?token=</code> no boot e limpa do histórico.</p>
 <p><strong>Smoke do gate ✅:</strong> loopback /api/pairing devolve token; LAN /health sem token → 401, com Bearer → 200; LAN /api/pairing sem token → 401.</p>
 <hr>
-<h3>Acesso remoto via Tailscale no QR</h3>
+<h2>Acesso remoto via Tailscale no QR</h2>
 <p>O QR agora oferece também uma URL do tailnet (<code>http://100.x:3000/?token=</code>) pro celular alcançar o kernel de fora da Wi-Fi. Seletor 'Rede local | Tailscale' no modal.</p>
 <p>Frontend only — reusa VPN-2 + auth por QR.</p>`,
 }

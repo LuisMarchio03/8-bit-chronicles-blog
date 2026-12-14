@@ -4,35 +4,29 @@ import type { Post } from "@/lib/posts"
 
 export default function PostNav({ prev, next }: { prev?: Post; next?: Post }) {
   return (
-    <div className="not-prose mt-10 grid sm:grid-cols-2 gap-4">
+    <div className="rpg-window-thin mt-14 grid sm:grid-cols-2 overflow-hidden">
       {prev ? (
-        <Link
-          href={`/post/${prev.id}`}
-          className="group flex items-start gap-3 p-4 bg-gray-900 rounded-lg pixelated-border hover:bg-gray-800 transition-colors"
-        >
-          <ArrowLeft className="w-5 h-5 mt-1 shrink-0 text-purple-400 group-hover:-translate-x-1 transition-transform" />
-          <span>
-            <span className="block font-mono text-base text-purple-400/70">Anterior</span>
-            <span className="block font-pixel text-xs leading-snug">{prev.title}</span>
+        <Link href={`/post/${prev.id}`} className="group p-6 hover:bg-wine transition-colors">
+          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-bonedim group-hover:text-bone">
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Fase seguinte
           </span>
+          <span className="block font-display text-xl sm:text-2xl leading-tight mt-3">{prev.title}</span>
         </Link>
       ) : (
-        <span />
+        <span className="hidden sm:block" />
       )}
-
       {next ? (
         <Link
           href={`/post/${next.id}`}
-          className="group flex items-start justify-end gap-3 p-4 bg-gray-900 rounded-lg pixelated-border hover:bg-gray-800 transition-colors text-right"
+          className="group p-6 text-right border-t-2 sm:border-t-0 sm:border-l-2 border-bone/15 hover:bg-wine transition-colors"
         >
-          <span>
-            <span className="block font-mono text-base text-purple-400/70">Próximo</span>
-            <span className="block font-pixel text-xs leading-snug">{next.title}</span>
+          <span className="flex items-center justify-end gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-bonedim group-hover:text-bone">
+            Fase anterior <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </span>
-          <ArrowRight className="w-5 h-5 mt-1 shrink-0 text-purple-400 group-hover:translate-x-1 transition-transform" />
+          <span className="block font-display text-xl sm:text-2xl leading-tight mt-3">{next.title}</span>
         </Link>
       ) : (
-        <span />
+        <span className="hidden sm:block" />
       )}
     </div>
   )
