@@ -31,6 +31,12 @@ import { post as devlogAloy23 } from "./devlog23-aloy-tokens-dispositivo-https"
 import { post as devlogAloy24 } from "./devlog24-aloy-https-tailscale-download"
 import { post as devlogAloy25 } from "./devlog25-aloy-painel-sistema-celular"
 import { post as devlogAloy26 } from "./devlog26-aloy-painel-celular-web-apis"
+import { post as devlogAloy27 } from "./devlog27-aloy-memoria-virou-grafo"
+import { post as devlogAloy28 } from "./devlog28-aloy-recomeco-trabalho-real"
+import { post as devlogAloy29 } from "./devlog29-aloy-voz-invisivel-espera-local"
+import { post as devlogAloy30 } from "./devlog30-aloy-um-cerebro-varios-aparelhos"
+import { post as devlogAloy31 } from "./devlog31-aloy-apps-controladas-por-catalogo"
+import { post as devlogAloy32 } from "./devlog32-aloy-pausa-honesta"
 import { post as devlogBrigid01 } from "./devlog01-brigid-voltando-ao-tcc"
 import { post as devlog01Pipeline } from "./devlog01-pipeline-observability-jan-2026"
 import { post as devlog02Pipeline } from "./devlog02-pipeline-observability-instrumentation"
@@ -45,6 +51,12 @@ export const posts: Post[] = [
   microservices,
   clairObscur,
   // Série DevLog da Aloy — ordem reversa por data (mais recente primeiro)
+  devlogAloy32,
+  devlogAloy31,
+  devlogAloy30,
+  devlogAloy29,
+  devlogAloy28,
+  devlogAloy27,
   devlogAloy26,
   devlogAloy25,
   devlogAloy24,
