@@ -3,6 +3,7 @@ import { post as viagemDeUmClique } from "./a-viagem-de-um-clique"
 import { post as tccBrigid } from "./tcc-brigidai-plataforma-dicom"
 import { post as novaFase } from "./nova-fase-8-bit-chronicles"
 import { post as conhecamORiff } from "./conhecam-o-riff-como-uso-o-muse-no-dia-a-dia"
+import { post as camadaNulaMakingOf } from "./camada-nula-como-fiz-o-primeiro-video-com-o-riff"
 import { post as microservices } from "./microservices-scalability-operational-costs-cloud-native"
 import { post as clairObscur } from "./clair-obscur-expedition-33-review-sem-spoilers"
 import { post as devlogAloy01 } from "./devlog01-aloy-introducao-ao-projeto-aloy"
@@ -44,6 +45,7 @@ import { post as devlog03Pipeline } from "./devlog03-pipeline-resilience-pattern
 import { post as devlog04Pipeline } from "./devlog04-pipeline-testing-validation"
 
 export const posts: Post[] = [
+  camadaNulaMakingOf,
   conhecamORiff,
   viagemDeUmClique,
   tccBrigid,
