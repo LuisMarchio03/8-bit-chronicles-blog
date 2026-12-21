@@ -139,12 +139,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="mt-10 grid gap-8 sm:grid-cols-3 border-t border-bone/15 pt-8">
               <p className="text-bonedim leading-relaxed max-w-sm">
                 Blog de <strong className="text-bone">Luís Gabriel Marchió Batista</strong> —
-                desenvolvedor full stack pleno, backend, arquitetura e cloud. Bacharel em
+                desenvolvedor full stack pleno — C#/.NET, Golang e Node.js, backend, arquitetura e cloud. Bacharel em
                 Sistemas de Informação pela UNIFIMES, de Mineiros-GO.
               </p>
               <nav aria-label="Links" className="font-mono text-sm space-y-2.5">
                 {[
                   ["GitHub", LINKS.github],
+                  ["network-services", "https://github.com/LuisMarchio03/network-services"],
                   ["Portfólio", LINKS.portfolio],
                   ["YouTube — Camada Nula", LINKS.youtube],
                   ["LinkedIn", LINKS.linkedin],

@@ -52,7 +52,7 @@ export default function Home() {
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <p className="text-lg sm:text-xl leading-relaxed text-bonedim max-w-2xl">
             Backend, arquitetura e cloud escritos por quem constrói:{" "}
-            <strong className="text-bone">DevLogs de projetos reais</strong> (Aloy, BrigidAI,
+            <strong className="text-bone">DevLogs de projetos reais</strong> (network-services, Aloy, BrigidAI,
             Order Pipeline), engenharia explicada sem enrolação e, de vez em quando, um jogo
             que merece o seu tempo.
           </p>
