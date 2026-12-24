@@ -14,7 +14,7 @@ export const post: Post = {
 
 <h2>O que continua igual</h2>
 <ul>
-<li>Os <strong>DevLogs</strong> seguem sendo o coração da casa: <a href="/post/devlog01-aloy-introducao-ao-projeto-aloy">Aloy</a>, <a href="/post/tcc-brigidai-plataforma-dicom">BrigidAI</a> e Order Pipeline, decisão por decisão, incluindo as erradas.</li>
+<li>Os <strong>DevLogs</strong> seguem sendo o coração da casa: <a href="/post/devlog01-aloy-introducao-ao-projeto-aloy">Aloy</a>, <a href="/post/tcc-brigidai-plataforma-dicom">BrigidAI</a>, decisão por decisão, incluindo as erradas.</li>
 <li><strong>Backend, arquitetura e cloud</strong> continuam sendo o assunto principal — é o que eu faço profissionalmente e o que eu estudo.</li>
 <li>Games aparecem quando um jogo merece, <a href="/post/clair-obscur-expedition-33-review-sem-spoilers">sem spoiler</a> e sem copiar release.</li>
 </ul>

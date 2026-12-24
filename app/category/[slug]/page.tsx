@@ -22,7 +22,7 @@ export function generateStaticParams() {
 const BLURB: Record<string, string> = {
   Games: "Reviews sem spoiler e o que vale o seu tempo — jogado, não copiado de release.",
   Tech: "Arquitetura, backend e cloud: o que funciona, o que custa e o que eu aprendi errando.",
-  DevLog: "Diário de bordo dos projetos: Aloy, BrigidAI e Order Pipeline, decisão por decisão.",
+  DevLog: "Diário de bordo dos projetos: Aloy, BrigidAI e Synward, decisão por decisão.",
 }
 
 export async function generateMetadata({

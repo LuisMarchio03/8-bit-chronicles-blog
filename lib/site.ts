@@ -1,7 +1,7 @@
 export const SITE_URL = "https://8-bit-chronicles-blog.vercel.app"
 export const SITE_NAME = "8-Bit Chronicles"
 export const SITE_DESCRIPTION =
-  "Blog de Luís Gabriel Marchió Batista — backend, arquitetura e cloud, DevLogs de projetos reais (Aloy, BrigidAI, Order Pipeline), games e a engenharia por trás da tela. Dark alternative com alma 8-bit."
+  "Blog de Luís Gabriel Marchió Batista — backend, arquitetura e cloud, DevLogs de projetos reais (Aloy, BrigidAI, Synward), games e a engenharia por trás da tela. Dark alternative com alma 8-bit."
 export const AUTHOR = "Luís Gabriel Marchió Batista"
 export const LINKS = {
   github: "https://github.com/LuisMarchio03",

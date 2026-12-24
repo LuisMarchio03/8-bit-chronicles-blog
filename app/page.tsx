@@ -53,7 +53,7 @@ export default function Home() {
           <p className="text-lg sm:text-xl leading-relaxed text-bonedim max-w-2xl">
             Backend, arquitetura e cloud escritos por quem constrói:{" "}
             <strong className="text-bone">DevLogs de projetos reais</strong> (network-services, Aloy, BrigidAI,
-            Order Pipeline), engenharia explicada sem enrolação e, de vez em quando, um jogo
+            Synward), engenharia explicada sem enrolação e, de vez em quando, um jogo
             que merece o seu tempo.
           </p>
           <div className="flex flex-wrap gap-3 lg:justify-end">

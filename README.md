@@ -13,7 +13,7 @@ com a alma 8-bit como acento pixel.
 
 - **DevLogs** — diário de bordo de projetos reais: **Aloy** (assistente pessoal local),
   **BrigidAI** (plataforma de análise DICOM com ML, nascida do TCC) e
-  **Order Pipeline** (observabilidade e resiliência em arquitetura event-driven).
+  **Synward** (workspace de agentes com aprovação e auditoria).
 - **Tech** — arquitetura de software, microsserviços, cloud e os fundamentos da web
   (incl. os artigos do canal [Camada Nula](https://www.youtube.com/@CamadaNula-d6x)).
 - **Games** — reviews sem spoiler.

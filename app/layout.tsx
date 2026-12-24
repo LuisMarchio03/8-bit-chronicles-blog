@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
 const MARQUEE = [
   "Backend", "Arquitetura", "Cloud", "DevLogs", "Aloy", "BrigidAI",
-  "Order Pipeline", "Camada Nula", "Games", "8-Bit",
+  "Synward", "Camada Nula", "Games", "8-Bit",
 ]
 
 function Marquee() {

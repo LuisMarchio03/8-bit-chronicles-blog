@@ -39,14 +39,10 @@ import { post as devlogAloy30 } from "./devlog30-aloy-um-cerebro-varios-aparelho
 import { post as devlogAloy31 } from "./devlog31-aloy-apps-controladas-por-catalogo"
 import { post as devlogAloy32 } from "./devlog32-aloy-pausa-honesta"
 import { post as devlogBrigid01 } from "./devlog01-brigid-voltando-ao-tcc"
-import { post as devlog01Pipeline } from "./devlog01-pipeline-observability-jan-2026"
-import { post as devlog02Pipeline } from "./devlog02-pipeline-observability-instrumentation"
-import { post as devlog03Pipeline } from "./devlog03-pipeline-resilience-patterns"
-import { post as devlog04Pipeline } from "./devlog04-pipeline-testing-validation"
 
-import { post as devlogAgentWorkspace01 } from "./devlog01-agent-workspace-zero-mock"
-import { post as devlogAgentWorkspace02 } from "./devlog02-agent-workspace-assinaturas"
-import { post as devlogAgentWorkspace03 } from "./devlog03-agent-workspace-identidade-producao"
+import { post as devlogSynward01 } from "./devlog01-synward-zero-mock"
+import { post as devlogSynward02 } from "./devlog02-synward-assinaturas"
+import { post as devlogSynward03 } from "./devlog03-synward-identidade-producao"
 
 export const posts: Post[] = [
   camadaNulaMakingOf,
@@ -91,12 +87,8 @@ export const posts: Post[] = [
   devlogAloy01,
   // Série BrigidAI
   devlogBrigid01,
-  devlog01Pipeline,
-  devlog02Pipeline,
-  devlog03Pipeline,
-  devlog04Pipeline,
-  // Série Agent Workspace — mais recente primeiro
-  devlogAgentWorkspace03,
-  devlogAgentWorkspace02,
-  devlogAgentWorkspace01,
+  // Série Synward — mais recente primeiro
+  devlogSynward03,
+  devlogSynward02,
+  devlogSynward01,
 ]
