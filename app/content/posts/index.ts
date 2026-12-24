@@ -44,6 +44,10 @@ import { post as devlog02Pipeline } from "./devlog02-pipeline-observability-inst
 import { post as devlog03Pipeline } from "./devlog03-pipeline-resilience-patterns"
 import { post as devlog04Pipeline } from "./devlog04-pipeline-testing-validation"
 
+import { post as devlogAgentWorkspace01 } from "./devlog01-agent-workspace-zero-mock"
+import { post as devlogAgentWorkspace02 } from "./devlog02-agent-workspace-assinaturas"
+import { post as devlogAgentWorkspace03 } from "./devlog03-agent-workspace-identidade-producao"
+
 export const posts: Post[] = [
   camadaNulaMakingOf,
   conhecamORiff,
@@ -91,4 +95,8 @@ export const posts: Post[] = [
   devlog02Pipeline,
   devlog03Pipeline,
   devlog04Pipeline,
+  // Série Agent Workspace — mais recente primeiro
+  devlogAgentWorkspace03,
+  devlogAgentWorkspace02,
+  devlogAgentWorkspace01,
 ]

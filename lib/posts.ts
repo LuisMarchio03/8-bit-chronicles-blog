@@ -5,7 +5,7 @@ import { SERIES, UNGROUPED_LABEL } from "@/lib/series"
 
 export type Category = "Games" | "Tech" | "DevLog"
 
-export type SeriesSlug = "aloy" | "pipeline" | "brigid"
+export type SeriesSlug = "aloy" | "pipeline" | "brigid" | "agent-workspace"
 
 export type Post = {
   id: string
